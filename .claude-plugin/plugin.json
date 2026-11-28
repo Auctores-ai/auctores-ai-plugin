@@ -1,7 +1,7 @@
 {
   "name": "auctores",
   "displayName": "Auctores – Hotel Management & Hospitality Workflows",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Put guest-arrival predictions into hotel management: workflows for the revenue meeting, Smart Overbooking and recovered revenue, plus data for front office, staffing, guest messages and marketing.",
   "author": {
     "name": "Auctores Technologies OÜ",
