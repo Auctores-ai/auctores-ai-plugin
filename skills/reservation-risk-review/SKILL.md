@@ -1,9 +1,11 @@
 ---
 name: reservation-risk-review
-description: Find and explain individual hotel bookings that Auctores predicts are likely to cancel or not show up, including top-risk lists by arrival, departure or stay date and reservation-ID lookups. Use for arrival and stayover reviews; not historical cancellation rates by channel or contacting guests.
+description: Find and explain individual hotel bookings that Auctores predicts are likely to cancel or not show up, including top-risk lists by arrival, departure or stay date and reservation-ID lookups. Use for arrival and stayover reviews; not historical cancellation rates by channel or contacting guests. Needs the Auctores connector; if it is not connected, give the connect steps and help links.
 ---
 
 # Reservation risk review
+
+**Not connected yet?** If the Auctores tools are not available, sign-in did not finish, or a result says no hotel is set up, do not stop at "not connected". Tell the user what is needed and how: connect Auctores (Claude web, desktop or Cowork: Customize > Connectors > Auctores > Connect; Claude Code: `/mcp`, select `auctores`, Authenticate), create an Auctores account in that same sign-in if they have none, then connect their PMS in the Auctores app. If a result has `next_step`, show that instead: it says what is left for this account. Auctores is happy to help: info@auctores.ai, https://www.auctores.ai/contact or a short support call at https://calendly.com/valentin-auctores/30min. The Auctores get-started skill has the details.
 
 Read [common guidance](references/common.md). Return the bookings the user asked to review, with risk and coverage clearly labeled.
 
