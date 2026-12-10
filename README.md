@@ -1,11 +1,31 @@
 # Auctores for Claude
 
-Put guest-arrival predictions into the way your hotel works. The Auctores plugin connects Claude to your [Auctores](https://www.auctores.ai) account, read-only, and adds five workflows: a briefing for the revenue meeting, Smart Overbooking suggestions and why availability changed, a recovered-revenue report, a review of bookings likely to cancel or not show up, and a Cancellation Intelligence analysis. Claude can use the same data, in chats and scheduled tasks, to plan front office and housekeeping staff, guest messages and marketing on the guests likely to arrive.
+[Auctores](https://www.auctores.ai) is hotel software, made in the EU, that predicts which bookings are likely to cancel or not show up, and how many rooms will actually be occupied. On that basis it suggests extra rooms to sell (Smart Overbooking), reports the room revenue recovered that way, and shows where cancellations come from (Cancellation Intelligence).
+
+This plugin connects Claude to your Auctores account, read-only, and adds workflows for the revenue meeting, Smart Overbooking suggestions and why availability changed, recovered revenue, bookings likely to cancel or not show up, and Cancellation Intelligence. Claude can use the same data, in chats and scheduled tasks, to plan front office and housekeeping staff, guest messages and marketing on the guests likely to arrive.
+
+## Getting started
+
+1. **Add the plugin.**
+   - Claude (web and desktop app): open **Customize > Plugins**, select **Discover**, find **Auctores** and select **Add**. Directory plugins are available on Pro, Max, Team and Enterprise plans.
+   - Claude Code (2.1.275 or later):
+
+     ```
+     /plugin install auctores --marketplace Auctores-ai/auctores-ai-plugin
+     ```
+
+2. **Connect Auctores.** The plugin needs this step before it can show anything.
+   - Claude (web, desktop, Cowork): **Customize > Connectors**, select **Auctores**, then **Connect** (or open the plugin and its **Connectors** tab).
+   - Claude Code: run `/mcp`, select `auctores`, then **Authenticate**.
+   - New to Auctores? Create your account in that same sign-in. The mobile app uses the connection you made on the web or desktop.
+3. **Connect your PMS in Auctores.** After you approve Auctores, the app opens the PMS step. Pick your PMS and connect it yourself, or book a short support call and we set it up together. Is your PMS not listed? Tell us which one you use; we are happy to look into adding it.
+4. **Ask Claude**, for example "Brief me on the next two weeks for my hotel." Not sure where you stand? Ask "Help me set up Auctores."
 
 ## What this plugin contains
 
 - **Auctores connector**: the remote MCP server at `https://mcp.auctores.ai/mcp` (22 read-only tools).
-- **Five skills:**
+- **Six skills:**
+  - `get-started`: what Auctores is, how to connect it and your PMS, and how to reach us.
   - `hotel-briefing`: the coming weeks for your revenue meeting: expected occupancy, Smart Overbooking suggestions, data freshness and prediction accuracy.
   - `reservation-risk-review`: bookings most likely to cancel or not show up.
   - `cancellation-analysis`: Cancellation Intelligence patterns by channel, room type, stay profile, season and timing.
@@ -19,23 +39,13 @@ Put guest-arrival predictions into the way your hotel works. The Auctores plugin
 - Claude sends the parameters of your question (hotel, date range, filters) to the MCP server. The server returns only data your Auctores account already sees in the app: expected occupancy, Smart Overbooking suggestions, reservation IDs, stay dates, room types, risk scores, cancellation statistics and recovered revenue. No guest names, email addresses or phone numbers.
 - Everything is read-only. The plugin cannot change your availability, strategy, Auto Apply setting or anything in your PMS. It runs no local code and stores nothing.
 
-## Install
-
-- **Claude (web and desktop app):** open **Customize > Plugins**, select **Discover**, find **Auctores** and select **Add**. Then open the plugin's **Connectors** tab and connect Auctores with your Auctores account. The plugin then also works in the mobile app, Cowork and Claude Code. Directory plugins are available on Pro, Max, Team and Enterprise plans.
-- **Claude Code:**
-
-  ```
-  /plugin install auctores --marketplace Auctores-ai/auctores-ai-plugin
-  ```
-
-  Requires Claude Code 2.1.275 or later. Then run `/mcp` and sign in.
-
 ## Requirements
 
-An Auctores account with a hotel connected through its PMS (Apaleo or Mews) and set up in Auctores.
+An Auctores account (you can create it when you connect) and your hotel's PMS connected in Auctores.
 
 ## Example prompts
 
+- Help me set up Auctores.
 - Brief me on the next two weeks for my hotel.
 - Which bookings arriving next week are most likely to cancel or not show up?
 - Which booking channels have the highest cancellation and no-show rates, and how close to arrival do guests cancel?
@@ -46,9 +56,15 @@ An Auctores account with a hotel connected through its PMS (Apaleo or Mews) and 
 - Draft a short, friendly pre-arrival message for the bookings arriving in the next three weeks that are likely to cancel.
 - How many rooms do we expect to actually be occupied next Saturday?
 
-## Support
+## Help and support
 
-Questions or problems: info@auctores.ai. Privacy policy: https://app.auctores.ai/overbooking/privacy
+We are happy to help with the setup or any question:
+
+- Email: info@auctores.ai
+- Contact page: https://www.auctores.ai/contact
+- Short support call: https://calendly.com/valentin-auctores/30min
+
+Privacy policy: https://app.auctores.ai/overbooking/privacy
 
 ## License
 
