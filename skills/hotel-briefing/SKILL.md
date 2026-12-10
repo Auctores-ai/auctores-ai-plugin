@@ -1,11 +1,11 @@
 ---
 name: hotel-briefing
-description: "Brief a hotel team on the coming days or weeks from Auctores: expected occupancy after likely cancellations and no-shows, Smart Overbooking suggestions (extra rooms to offer), data freshness and prediction accuracy. Use for the daily revenue meeting and forward planning; not a market-demand forecast or a list of individual bookings at risk. Needs the Auctores connector; if it is not connected, give the connect steps and help links."
+description: "Brief a hotel team on the coming days or weeks from Auctores: expected occupancy after likely cancellations and no-shows, Smart Overbooking suggestions (extra rooms to offer), data freshness and prediction accuracy. Use for the daily revenue meeting and forward planning; not a market-demand forecast or a list of individual bookings at risk. Needs the Auctores connector; if it is not connected, give the connect steps and the support options."
 ---
 
 # Hotel briefing
 
-**Not connected yet?** If the Auctores tools are not available, sign-in did not finish, or a result says no hotel is set up, do not stop at "not connected". Tell the user what is needed and how: connect Auctores (Claude web, desktop or Cowork: Customize > Connectors > Auctores > Connect; Claude Code: `/mcp`, select `auctores`, Authenticate), create an Auctores account in that same sign-in if they have none, then connect their PMS in the Auctores app. If a result has `next_step`, show that instead: it says what is left for this account. Auctores is happy to help: info@auctores.ai, https://www.auctores.ai/contact or a short support call at https://calendly.com/valentin-auctores/30min. The Auctores get-started skill has the details.
+**Not connected yet?** If the Auctores tools are not available, sign-in did not finish, or a result says no hotel is set up, do not stop at "not connected". Tell the user what is needed and how: connect Auctores (Claude web, desktop or Cowork: Customize > Connectors > Auctores > Connect; Claude Code: open the list of MCP servers, select auctores, then Authenticate), create an Auctores account in that same sign-in if they have none, then connect their PMS in the Auctores app. If a result has `next_step`, show that instead: it says what is left for this account. Auctores is happy to help with the setup by email, its contact page or a short support call; give those details as the connector returns them, and see the Auctores get-started skill for what to say before it is connected.
 
 Read [common guidance](references/common.md) before using the tools. Produce a useful hotel briefing grounded in the requested period.
 

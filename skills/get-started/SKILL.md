@@ -5,7 +5,7 @@ description: "Help someone start using Auctores in Claude: what Auctores is, how
 
 # Get started with Auctores
 
-Help the user get from "plugin installed" to "my hotel's data in Claude". Keep it short and practical, and answer what they asked first.
+Help the user get from "plugin added" to "my hotel's data in Claude". Keep it short and practical, and answer what they asked first.
 
 ## What Auctores is
 
@@ -27,25 +27,24 @@ This plugin reads that data from the user's Auctores account. It is read-only: i
 **Auctores tools are available:** call `get_current_user` and read `setup`.
 
 - `hotel_ready: true`: setup is done. Answer the user's question with the other Auctores skills.
-- `pms_connected: true`, `hotel_ready: false`: one step left: setting up the first hotel in Auctores at `setup.connect_url`.
-- `pms_connected: false`: the user can connect the PMS themselves at `setup.connect_url`. Name the PMS in `setup.supported_pms`. If theirs is in `setup.coming_soon_pms`, say it is already on the list.
-- `setup` without `pms_connected`, or no `setup`: show the `next_step` text if a result has one, otherwise give the connect link.
+- `pms_connected: true`, `hotel_ready: false`: one step left: setting up the first hotel in Auctores, on the connect page that `setup` gives.
+- `pms_connected: false`: the user can connect the PMS themselves on the connect page that `setup` gives. Name the PMS in `setup.supported_pms`. If theirs is in `setup.coming_soon_pms`, say it is already on the list.
+- `setup` without `pms_connected`, or no `setup`: show the `next_step` text if a result has one, otherwise the connect page from `setup`.
 
 **Auctores tools are not available** (the connector is not connected, sign-in did not finish, or calls fail with an authentication error): tell the user how to connect in the app they use, then ask them to try again.
 
 - Claude on the web or the desktop app, and Cowork: Customize > Connectors, select Auctores, then Connect (or open the Auctores plugin and its Connectors tab). Sign in, or create an Auctores account, and approve.
-- Claude Code: run `/mcp`, select `auctores`, then Authenticate. The sign-in opens in the browser.
+- Claude Code: open the list of MCP servers, select auctores, then Authenticate. The sign-in opens in the browser.
 - Claude mobile app: connect once on the web or the desktop app; the connection then works on mobile too.
 
-Never ask for passwords, tokens or codes in the chat, and never claim Auctores is connected when the tools are not available.
+Never ask the user to paste sign-in details into the chat, and never claim Auctores is connected when the tools are not available.
 
 ## Help from Auctores
 
-Auctores is happy to help anyone with the setup or with questions:
+Auctores is happy to help anyone with the setup or with questions, by email, through its contact page or in a short support call.
 
-- email: info@auctores.ai
-- contact page: https://www.auctores.ai/contact
-- a short support call: https://calendly.com/valentin-auctores/30min (when Auctores tools are connected, `setup.book_call_url` gives the current link)
+- When the Auctores connector is connected, give those details exactly as it returns them: the support-call page in `setup`, the `contact` details in a no-hotel answer, and the support details in the connector's instructions. Never guess or invent them.
+- Before it is connected, those details arrive once it is. Until then, point the user to the Auctores plugin page in the Claude directory, which lists the Auctores homepage and help page.
 
 If the user's PMS is not supported yet, tell them Auctores is happy to look into adding it for them, and that they can share a few details about their setup by email or in a support call.
 
